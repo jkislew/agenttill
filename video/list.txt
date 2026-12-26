@@ -1,0 +1,17 @@
+file 'slide0.png'
+duration 18
+file 'slide1.png'
+duration 18
+file 'slide2.png'
+duration 18
+file 'slide3.png'
+duration 18
+file 'slide4.png'
+duration 18
+file 'slide5.png'
+duration 18
+file 'slide6.png'
+duration 18
+file 'slide7.png'
+duration 18
+file 'slide7.png'

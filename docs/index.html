@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentTill — policy-gated agent payments on Stellar</title>
+<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.55;color:#14202e}h1{font-size:2.2rem;margin-bottom:.2em}.tag{color:#456}.card{border:1px solid #d7e0ea;border-radius:14px;padding:18px;margin:18px 0}button{background:#0b5fff;color:#fff;border:0;border-radius:9px;padding:10px 16px;cursor:pointer}input,select{padding:8px;border:1px solid #b9c7d6;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid #e3ebf3;padding:7px;text-align:left}.paid{color:#087f3f;font-weight:700}.blocked{color:#c0392b;font-weight:700}code{background:#eef3f8;padding:2px 6px;border-radius:5px;word-break:break-all}</style></head>
+<body>
+<h1>AgentTill</h1>
+<p class="tag">An AI agent pays per API call on Stellar — <b>only if the orchestrator's policy allows it</b>. Every allowed payment carries a memo-hash receipt anyone can verify on-chain. Blocked payments never get a signature.</p>
+
+<div class="card"><h2>Try the policy (no wallet, no login)</h2>
+<p>Policy: merchant allowlist only · per-call cap <b>0.05 XLM</b> · session cap <b>0.12 XLM</b> · task id required for the receipt.</p>
+<label>Merchant <select id="m"><option value="merchant">Allowlisted tool seller</option><option value="stranger">Unknown stranger</option></select></label>
+<label>Amount (XLM) <input id="a" type="number" step="0.01" value="0.02"></label>
+<label>Already spent this session <input id="s" type="number" step="0.01" value="0"></label>
+<button id="go">Evaluate payment</button>
+<p id="verdict" aria-live="polite"></p></div>
+
+<div class="card"><h2>Real testnet receipts (click to verify)</h2>
+<p id="meta">Loading receipts…</p>
+<table><thead><tr><th>Task</th><th>Amount</th><th>Status</th><th>Proof</th></tr></thead><tbody id="rows"></tbody></table>
+<button id="verify">Re-verify merchant payments live on Horizon</button>
+<p id="live" aria-live="polite"></p></div>
+
+<div class="card"><h2>Run it yourself (free, testnet)</h2>
+<p><code>git clone https://github.com/jkislew/agenttill && cd agenttill && npm install && npm run demo</code></p>
+<p>Creates fresh friendbot-funded accounts, pays 3 calls, blocks a 500 XLM drain attempt, a stranger payment, and a session-cap breach — then verifies on Horizon. Tests: <code>npm test</code>.</p></div>
+
+<script>
+const policy={perCallCapXlm:0.05,sessionCapXlm:0.12};
+document.getElementById('go').onclick=()=>{
+ const m=document.getElementById('m').value,a=parseFloat(document.getElementById('a').value),s=parseFloat(document.getElementById('s').value);
+ const r=[]; if(m!=='merchant')r.push('merchant_not_allowlisted'); if(!(a>0))r.push('amount_not_positive');
+ if(a>policy.perCallCapXlm)r.push('over_per_call_cap'); if(s+a>policy.sessionCapXlm)r.push('over_session_cap');
+ document.getElementById('verdict').innerHTML=r.length?`<span class="blocked">BLOCKED</span> — ${r.join(', ')}. No signature is created.`:`<span class="paid">ALLOWED</span> — agent would sign a ${a} XLM Stellar payment with a memo-hash receipt.`;
+};
+let data;
+fetch('receipts.json').then(r=>r.json()).then(d=>{data=d;
+ document.getElementById('meta').innerHTML=`Agent <code>${d.agent}</code><br>Merchant <code>${d.merchant}</code> · session spent ${d.sessionSpentXlm} XLM · ${d.generatedAt}`;
+ document.getElementById('rows').innerHTML=d.receipts.map(x=>`<tr><td>${x.taskId}</td><td>${x.amountXlm} XLM</td><td class="${x.status==='PAID'?'paid':'blocked'}">${x.status}</td><td>${x.txHash?`<a href="${x.explorer}">explorer tx</a> · memo <code>${x.memo}</code>`:x.reasons.join(', ')}</td></tr>`).join('');
+});
+document.getElementById('verify').onclick=async()=>{
+ const el=document.getElementById('live'); el.textContent='Querying Horizon testnet…';
+ try{const r=await fetch(`https://horizon-testnet.stellar.org/accounts/${data.merchant}/payments?order=desc&limit=10`);
+ const j=await r.json(); const pays=j._embedded.records.filter(x=>x.type==='payment');
+ el.innerHTML=`Horizon confirms <b>${pays.length} payments</b> to the merchant, total ${pays.reduce((t,x)=>t+parseFloat(x.amount),0).toFixed(2)} XLM. Latest tx <code>${pays[0]?.transaction_hash||'—'}</code>`;
+ }catch(e){el.textContent='Horizon query failed: '+e.message;}
+};
+</script></body></html>

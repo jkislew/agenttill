@@ -1,0 +1,20 @@
+{
+  "name": "agenttill",
+  "version": "1.0.0",
+  "description": "Policy-gated agent payments on Stellar: an AI agent pays per API call only if the orchestrator policy allows it, with memo-hash receipts verifiable on-chain.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "demo": "node src/demo.mjs",
+    "test": "node --test test/policy.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "type": "module"
+}

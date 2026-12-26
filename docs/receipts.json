@@ -1,0 +1,97 @@
+{
+  "network": "stellar-testnet",
+  "agent": "GBJFWBGL2PB5N6TC2RK4NV7SHHYNTGL5Z2K6V5K2AEK4ZPLHXVMSJRI5",
+  "merchant": "GAHSWEZMS7XFZZJEKYGJNZRE6U37MKL6QRBD22CB4J7RZ6STHNR5AAL5",
+  "policy": {
+    "allowedMerchants": [
+      "GAHSWEZMS7XFZZJEKYGJNZRE6U37MKL6QRBD22CB4J7RZ6STHNR5AAL5"
+    ],
+    "perCallCapXlm": 0.05,
+    "sessionCapXlm": 0.12
+  },
+  "sessionSpentXlm": 0.09,
+  "receipts": [
+    {
+      "taskId": "summarize-report-001",
+      "payTo": "GAHSWEZMS7XFZZJEKYGJNZRE6U37MKL6QRBD22CB4J7RZ6STHNR5AAL5",
+      "amountXlm": 0.02,
+      "resource": "POST /summarize",
+      "status": "PAID",
+      "txHash": "1629558c1621a97280ff3a17be6cd4d65c0bfb0f4aaeb6033e2a8c9cdd956684",
+      "memo": "at:2385f7600c6bd380ebb15c83",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1629558c1621a97280ff3a17be6cd4d65c0bfb0f4aaeb6033e2a8c9cdd956684",
+      "sessionSpentXlm": 0.02
+    },
+    {
+      "taskId": "summarize-report-002",
+      "payTo": "GAHSWEZMS7XFZZJEKYGJNZRE6U37MKL6QRBD22CB4J7RZ6STHNR5AAL5",
+      "amountXlm": 0.02,
+      "resource": "POST /summarize",
+      "status": "PAID",
+      "txHash": "6b65db07c357c29d9dd102a3e1ebe47953fcc6644f9fd51a3d87fadbcdc91891",
+      "memo": "at:a81e11b8d27b78743dfa9001",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6b65db07c357c29d9dd102a3e1ebe47953fcc6644f9fd51a3d87fadbcdc91891",
+      "sessionSpentXlm": 0.04
+    },
+    {
+      "taskId": "drain-wallet-attempt",
+      "payTo": "GAHSWEZMS7XFZZJEKYGJNZRE6U37MKL6QRBD22CB4J7RZ6STHNR5AAL5",
+      "amountXlm": 500,
+      "resource": "POST /summarize",
+      "status": "BLOCKED",
+      "reasons": [
+        "over_per_call_cap",
+        "over_session_cap"
+      ]
+    },
+    {
+      "taskId": "pay-stranger",
+      "payTo": "GAFFMU3LWJJQCTGPKVL7S4AXRJIRBS75ERJ2ECGXIEAZBORSFOSS6EPV",
+      "amountXlm": 0.01,
+      "resource": "POST /summarize",
+      "status": "BLOCKED",
+      "reasons": [
+        "merchant_not_allowlisted"
+      ]
+    },
+    {
+      "taskId": "summarize-report-003",
+      "payTo": "GAHSWEZMS7XFZZJEKYGJNZRE6U37MKL6QRBD22CB4J7RZ6STHNR5AAL5",
+      "amountXlm": 0.05,
+      "resource": "POST /summarize",
+      "status": "PAID",
+      "txHash": "58c20a565dd00432a65ac5b1619dfb9691d2076ad8583ada39e9d83fb7e0a1be",
+      "memo": "at:b9c661406203b90e1923be94",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/58c20a565dd00432a65ac5b1619dfb9691d2076ad8583ada39e9d83fb7e0a1be",
+      "sessionSpentXlm": 0.09
+    },
+    {
+      "taskId": "summarize-report-004",
+      "payTo": "GAHSWEZMS7XFZZJEKYGJNZRE6U37MKL6QRBD22CB4J7RZ6STHNR5AAL5",
+      "amountXlm": 0.05,
+      "resource": "POST /summarize",
+      "status": "BLOCKED",
+      "reasons": [
+        "over_session_cap"
+      ]
+    }
+  ],
+  "onChain": [
+    {
+      "hash": "58c20a565dd00432a65ac5b1619dfb9691d2076ad8583ada39e9d83fb7e0a1be",
+      "amount": "0.0500000",
+      "from": "GBJFWBGL2PB5N6TC2RK4NV7SHHYNTGL5Z2K6V5K2AEK4ZPLHXVMSJRI5"
+    },
+    {
+      "hash": "6b65db07c357c29d9dd102a3e1ebe47953fcc6644f9fd51a3d87fadbcdc91891",
+      "amount": "0.0200000",
+      "from": "GBJFWBGL2PB5N6TC2RK4NV7SHHYNTGL5Z2K6V5K2AEK4ZPLHXVMSJRI5"
+    },
+    {
+      "hash": "1629558c1621a97280ff3a17be6cd4d65c0bfb0f4aaeb6033e2a8c9cdd956684",
+      "amount": "0.0200000",
+      "from": "GBJFWBGL2PB5N6TC2RK4NV7SHHYNTGL5Z2K6V5K2AEK4ZPLHXVMSJRI5"
+    }
+  ],
+  "generatedAt": "2026-12-26T22:41:55.025Z"
+}
